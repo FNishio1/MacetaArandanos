@@ -141,6 +141,7 @@ footer{padding:32px 0;font-size:.9rem;border-top:1px solid var(--linea)}
 <section id="cotiza" style="background:#fff"><div class="wrap">
   <h2>Pide tu cotización</h2>
   <form id="f">
+    <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label for="sw">No llenar</label><input id="sw" tabindex="-1" autocomplete="off"></div>
     <div><label for="n">Nombre</label><input id="n" required autocomplete="name"></div>
     <div><label for="t">Teléfono o WhatsApp</label><input id="t" type="tel" inputmode="tel" required pattern="[0-9+ ]{9,15}" autocomplete="tel"></div>
     <div><label for="h">Hectáreas aproximadas</label><input id="h" type="number" inputmode="decimal" min="0"></div>
@@ -151,14 +152,31 @@ footer{padding:32px 0;font-size:.9rem;border-top:1px solid var(--linea)}
 </div></section>
 </main>
 
-<footer><div class="wrap">Macetas técnicas para arándanos · Atiende: <b id="vend2">tu asesor</b></div></footer>
+<footer><div class="wrap">Macetas técnicas para arándanos · Fabricadas en Perú</div></footer>
 
 <script>
-const CONFIG={vendedor:"Nombre del vendedor",whatsapp:"51900000000",endpoint:""};
+const CONFIG={endpoint:"https://leads-api.leads-macetaarandanos.workers.dev",respaldo:""};
 const q=s=>document.querySelector(s),code=new URLSearchParams(location.search).get("v")||"";
-q("#vend2").textContent=CONFIG.vendedor;
-const wa=t=>"https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(t);
-q("#wa-top").href=wa("Hola, vi la web de macetas para arándanos y quiero información.");
+const wa=(num,t)=>"https://wa.me/"+num+"?text="+encodeURIComponent(t);
+const api=async(ruta,datos)=>{
+  const r=await fetch(CONFIG.endpoint+ruta,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(datos)});
+  return r.json();
+};
+const HOLA="Hola, vi la web de macetas para arándanos y quiero información.";
+let ocupado=false;
+q("#wa-top").onclick=async e=>{
+  e.preventDefault();
+  if(ocupado)return;
+  ocupado=true;
+  const b=e.currentTarget,antes=b.textContent;
+  b.textContent="Conectando…";
+  let url="";
+  try{const r=await api("/api/chat",{codigo_enlace:code});if(r.ok)url=wa(r.whatsapp,HOLA+" (Ref. "+r.codigo_ref+")")}catch(_){}
+  if(!url&&CONFIG.respaldo)url=wa(CONFIG.respaldo,HOLA);
+  ocupado=false;
+  if(url){b.textContent=antes;location.href=url}
+  else{b.textContent="No se pudo. Reintenta";setTimeout(()=>b.textContent=antes,3000)}
+};
 document.querySelectorAll(".sw button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll(".sw button").forEach(x=>x.setAttribute("aria-pressed","false"));
   b.setAttribute("aria-pressed","true");
@@ -179,12 +197,15 @@ src.onerror=()=>{q("#soon").hidden=false};
 new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting?v.play().catch(()=>{}):v.pause()),{threshold:.5}).observe(v);
 q("#f").onsubmit=async e=>{
   e.preventDefault();
-  const d={nombre:q("#n").value.trim(),telefono:q("#t").value.replace(/[^\d+]/g,""),hectareas:q("#h").value,mensaje:q("#m").value.trim(),codigo_vendedor:code,fuente:"web"};
-  const txt=`Hola, soy ${d.nombre}. Quiero cotizar macetas para ${d.hectareas||"?"} ha. ${d.mensaje}`;
-  if(CONFIG.endpoint){
-    try{await fetch(CONFIG.endpoint,{method:"POST",body:JSON.stringify(d)});q("#msg").textContent="Recibido. Te contactaremos pronto.";q("#f").reset();return}catch(_){}
-  }
-  location.href=wa(txt);
+  const btn=q("#f button"),msg=q("#msg");
+  const d={nombre:q("#n").value.trim(),telefono:q("#t").value.replace(/[^\d+]/g,""),hectareas:q("#h").value,mensaje:q("#m").value.trim(),codigo_enlace:code,fuente:"web",sitio_web:q("#sw").value};
+  btn.disabled=true;msg.textContent="Enviando…";
+  try{
+    const r=await api("/api/lead",d);
+    if(r.ok){msg.textContent="Recibido. Un asesor te contactará pronto.";q("#f").reset();btn.disabled=false;return}
+    msg.textContent=r.error==="telefono_obligatorio"?"Revisa tu teléfono, por favor.":"No pudimos enviar tu solicitud. Intenta de nuevo o escríbenos por WhatsApp.";
+  }catch(_){msg.textContent="Sin conexión. Intenta de nuevo en un momento."}
+  btn.disabled=false;
 };
 </script>
 </body>
