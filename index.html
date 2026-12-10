@@ -4,6 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Demo · Macetas técnicas para arándanos</title>
+<meta name="description" content="Macetas técnicas de polipropileno para el cultivo de arándanos en Perú. Calcula cuántas necesitas y cotiza por WhatsApp.">
+<!-- Pestaña del navegador (favicon) e íconos de celular -->
+<link rel="icon" type="image/png" sizes="32x32" href="assets/recursosweb/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/recursosweb/icon-192.png">
+<link rel="apple-touch-icon" href="assets/recursosweb/apple-touch-icon.png">
+<!-- Vista previa al compartir en WhatsApp (la imagen necesita la dirección completa) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Macetas técnicas para arándanos">
+<meta property="og:description" content="Fabricadas en Perú. Calcula tu campo y cotiza por WhatsApp.">
+<meta property="og:image" content="https://fnishio1.github.io/MacetaArandanos/assets/recursosweb/og-whatsapp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://fnishio1.github.io/MacetaArandanos/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
@@ -117,6 +131,7 @@ input.sug{color:#8b9580}
 .shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;background:#000}
 .shot .play,.shot small{z-index:1}
 .gal2 .ph img,.prod img{object-fit:contain;background:#fff}
+.espera{opacity:.65;pointer-events:none}
 /* CHAT */
 .chat{background:linear-gradient(180deg,var(--luz),#e3ecd2)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .chat{background:linear-gradient(180deg,var(--luz),#182a1f)}}
@@ -234,7 +249,7 @@ footer{padding:36px 0 110px;text-align:center;font-size:.9rem;border-top:1px sol
       <p class="refp">Referencia: estudios en maceta reportan entre 5 700 y 6 700 plantas por hectárea. Tu asesor afina el marco por WhatsApp.</p>
     </div>
   </div>
-  <a class="btn" href="#" data-wa>Cotizar esta cantidad por WhatsApp</a>
+  <a class="btn" href="#" data-wa data-calc>Cotizar esta cantidad por WhatsApp</a>
 </div></section>
 
 <section class="chat"><div class="wrap">
@@ -262,7 +277,7 @@ footer{padding:36px 0 110px;text-align:center;font-size:.9rem;border-top:1px sol
 const ARCHIVOS = {
 
   /* Mascota (portada y chatbot). */
-  mascota: "assets/fotos/mascota.webp",
+  mascota: "assets/recursosweb/mascota.webp",
 
   /* Foto principal de la portada. Vacio ("") = recuadro de muestra. */
   portada: "assets/fotos/terracota1.webp",
@@ -292,16 +307,74 @@ const ARCHIVOS = {
 
 const q=s=>document.querySelector(s);
 document.documentElement.style.setProperty("--m",'url("'+ARCHIVOS.mascota+'")');
+
+
+/* ===================================================================
+   00 · WHATSAPP  (edita solo aqui)
+   =================================================================== */
+const WHATSAPP = {
+  /* Worker que reparte cada chat entre los vendedores y lo registra */
+  endpoint: "https://leads-api.leads-macetaarandanos.workers.dev",
+  /* Vendedor principal: se usa si el Worker no responde (con codigo de pais, sin +) */
+  respaldo: "51978289245",
+  saludo: "Hola, vi la web de macetas para arándanos y quiero información."
+};
 document.documentElement.classList.add("js");
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 setTimeout(()=>document.querySelectorAll(".rv").forEach(el=>el.classList.add("in")),2500);
+/* ===== WHATSAPP: abre el chat con el vendedor que asigna el Worker ===== */
 let tt;
-document.querySelectorAll("[data-wa]").forEach(a=>a.onclick=e=>{
+function aviso(txt) {
+  const t = q("#toast");
+  t.textContent = txt;
+  t.classList.add("on");
+  clearTimeout(tt);
+  tt = setTimeout(() => t.classList.remove("on"), 2600);
+}
+const codigo = new URLSearchParams(location.search).get("v") || "";
+const wa = (num, t) => "https://wa.me/" + num + "?text=" + encodeURIComponent(t);
+
+/* pregunta al Worker que vendedor atiende; si tarda mas de 6 s, se cancela */
+async function pedirChat() {
+  const ctl = new AbortController();
+  const to = setTimeout(() => ctl.abort(), 6000);
+  try {
+    const x = await fetch(WHATSAPP.endpoint + "/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ codigo_enlace: codigo }),
+      signal: ctl.signal
+    });
+    return await x.json();
+  } finally { clearTimeout(to); }
+}
+
+let ocupado = false;
+async function abrirWA(e) {
   e.preventDefault();
-  const t=q("#toast");t.textContent="Demo: aquí se abre WhatsApp con el mensaje ya armado.";t.classList.add("on");
-  clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2600);
-});
+  if (ocupado) return;
+  ocupado = true;
+  const b = e.currentTarget;
+  b.classList.add("espera");
+  let texto = WHATSAPP.saludo;
+  /* el boton de la calculadora agrega las medidas del cliente */
+  if (b.hasAttribute("data-calc")) {
+    const d = dat();
+    if (d.n > 0) texto += " Mi campo es de " + f(d.ha, 2) + " ha y necesito unas " + f(d.n) + " macetas.";
+  }
+  let url = "";
+  try {
+    const r = await pedirChat();
+    if (r.ok) url = wa(r.whatsapp, texto + " (Ref. " + r.codigo_ref + ")");
+  } catch (_) {}
+  if (!url && WHATSAPP.respaldo) url = wa(WHATSAPP.respaldo, texto);
+  ocupado = false;
+  b.classList.remove("espera");
+  if (url) location.href = url;
+  else aviso("No se pudo abrir WhatsApp. Intenta de nuevo.");
+}
+document.querySelectorAll("[data-wa]").forEach(a => a.onclick = abrirWA);
 const PO=.46,f=(x,d=0)=>x.toLocaleString("es-PE",{maximumFractionDigits:d});
 /* ===== 02 · GALERIA / 03 · VIDEOS: usan ARCHIVOS ===== */
 const VIDEO_ICONO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>';
