@@ -1,275 +1,3 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Demo · Macetas técnicas para arándanos</title>
-<meta name="description" content="Macetas técnicas de polipropileno para el cultivo de arándanos en Perú. Calcula cuántas necesitas y cotiza por WhatsApp.">
-<!-- Pestaña del navegador (favicon) e íconos de celular -->
-<link rel="icon" type="image/png" sizes="32x32" href="assets/recursosweb/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/recursosweb/icon-192.png">
-<link rel="apple-touch-icon" href="assets/recursosweb/apple-touch-icon.png">
-<!-- Vista previa al compartir en WhatsApp (la imagen necesita la dirección completa) -->
-<meta property="og:type" content="website">
-<meta property="og:title" content="Macetas técnicas para arándanos">
-<meta property="og:description" content="Fabricadas en Perú. Calcula tu campo y cotiza por WhatsApp.">
-<meta property="og:image" content="https://fnishio1.github.io/MacetaArandanos/assets/recursosweb/og-whatsapp.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:url" content="https://fnishio1.github.io/MacetaArandanos/">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--hoja:#24412B;--brote:#8DB255;--arandano:#3C4C8A;--terra:#E26D2F;--wa:#25D366;--luz:#F6F8EF;--card:#fff;--tx:#4A3B2E;--hh:#24412B;--linea:#d9dfcc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--luz:#121d16;--card:#1c2e22;--tx:#e6ebd9;--hh:#cfe6a8;--linea:#2f4536}}
-:root[data-theme="dark"]{--luz:#121d16;--card:#1c2e22;--tx:#e6ebd9;--hh:#cfe6a8;--linea:#2f4536}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);height:auto}
-body{font:400 17px/1.6 Figtree,system-ui,sans-serif;color:var(--tx);background:var(--luz)}
-h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,sans-serif;line-height:1.1;color:var(--hh)}
-h2{font-size:clamp(1.8rem,5.5vw,2.6rem);margin-bottom:.5em}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-section{padding:72px 0;position:relative}
-.eyebrow{display:inline-block;font:600 .8rem Figtree,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin-bottom:10px}
-.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;border:0;font:600 1.05rem Figtree,sans-serif;text-decoration:none;cursor:pointer;background:var(--wa);color:#08301a;box-shadow:0 8px 22px rgba(37,211,102,.35);transition:transform .15s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(37,211,102,.45)}
-.btn:active{transform:scale(.97)}
-.btn svg{width:22px;height:22px;fill:currentColor;flex:none}
-.link{color:#fff;font-weight:600;text-underline-offset:4px}
-:focus-visible{outline:3px solid #fff;outline-offset:3px}
-/* HERO */
-.hero{background:radial-gradient(1200px 600px at 80% 20%,#3b6b43 0%,transparent 60%),linear-gradient(160deg,#1c3523 0%,#24412B 55%,#2d5233 100%);color:#fff;padding:96px 0 80px;overflow:hidden}
-.hero .wrap{display:grid;gap:24px;align-items:center}
-.hero h1{color:#fff;font-size:clamp(2.3rem,8vw,4.2rem)}
-.hero h1 em{font-style:normal;color:var(--brote)}
-.hero p.lead{font-size:1.15rem;max-width:44ch;margin:16px 0 28px;opacity:.95}
-.hero .acts{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.stage{position:relative;display:grid;place-items:center;order:-1}
-.stage::before{content:"";position:absolute;width:88%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(226,109,47,.55) 0%,rgba(141,178,85,.25) 45%,transparent 70%);filter:blur(6px)}
-.pwrap{position:relative;width:min(250px,64vw)}
-.mascot{position:absolute;right:-16px;bottom:-26px;z-index:2;width:40%;aspect-ratio:480/526;background:var(--m) center/contain no-repeat;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
-.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;font-size:.88rem}
-.chips span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 14px}
-.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:70px;display:block}
-@media(min-width:800px){.hero .wrap{grid-template-columns:1.15fr .85fr}.stage{order:0}.pwrap{width:min(400px,100%)}}
-.ph{position:relative;display:grid;place-items:center;text-align:center;border:2px dashed #b9c8a2;border-radius:20px;background:repeating-linear-gradient(135deg,rgba(141,178,85,.12) 0 14px,rgba(141,178,85,.05) 14px 28px);color:var(--hh);font-weight:600;padding:12px;font-size:.95rem;overflow:hidden}
-.ph small{display:block;font-weight:400;opacity:.75}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ph:has(img[src]:not([hidden])){border:0}
-.prod{width:100%;aspect-ratio:4/5;border-radius:28px;color:#fff;border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.08);box-shadow:0 20px 40px rgba(0,0,0,.3)}
-.gal{display:grid;gap:14px;grid-template-columns:1fr 1fr}
-.gal .ph{aspect-ratio:1}
-.gal .big{grid-column:1/-1;aspect-ratio:16/10}
-@media(min-width:800px){.gal{grid-template-columns:2fr 1fr 1fr}.gal .big{grid-column:auto;grid-row:span 2;aspect-ratio:auto}}
-/* VIDEOS */
-.vids{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 14px}
-.vcard{flex:0 0 62%;scroll-snap-align:center;transition:transform .25s}
-.vcard:hover{transform:translateY(-6px)}
-.shot{position:relative;aspect-ratio:9/14;border-radius:20px;overflow:hidden;display:grid;place-items:center;color:#fff;box-shadow:0 14px 30px rgba(36,65,43,.25)}
-.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.22),transparent 40%)}
-.v1 .shot{background:linear-gradient(160deg,#E26D2F,#9c3f12)}.v2 .shot{background:linear-gradient(160deg,#3C4C8A,#1d2754)}.v3 .shot{background:linear-gradient(160deg,#8DB255,#24412B)}
-.play{width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;z-index:1}
-.play svg{width:28px;height:28px;fill:#24412B;margin-left:4px}
-.shot small{position:absolute;bottom:14px;z-index:1;font-weight:500;opacity:.9}
-.vcard h3{font-size:1.15rem;margin-top:12px}
-@media(min-width:800px){.vids{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}.vcard{flex:none}}
-/* BENEFICIOS */
-.ben{background:linear-gradient(170deg,#3C4C8A,#27336a);color:#fff}
-.ben h2{color:#fff}.ben .eyebrow{color:#ffcfae}
-.cards{display:grid;gap:16px}
-.card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:24px;backdrop-filter:blur(4px);transition:transform .25s,background .25s}
-.card:hover{transform:translateY(-6px);background:rgba(255,255,255,.16)}
-.card .ic{width:46px;height:46px;border-radius:14px;background:var(--brote);display:grid;place-items:center;margin-bottom:12px;box-shadow:0 0 0 6px rgba(141,178,85,.25)}
-.card .ic svg{width:24px;height:24px;stroke:#24412B;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.card h3{color:#fff;font-size:1.25rem;margin-bottom:6px}
-@media(min-width:800px){.cards{grid-template-columns:repeat(3,1fr)}}
-/* CALCULADORA */
-.calc .box{background:var(--card);border-radius:24px;padding:28px;box-shadow:0 18px 40px rgba(36,65,43,.12);border:1px solid var(--linea);display:grid;gap:20px;align-items:end}
-@media(min-width:800px){.calc .box{grid-template-columns:1fr 1fr 1.2fr;padding:40px}}
-label{display:block;font-weight:500;font-size:.95rem;margin-bottom:6px}
-input{width:100%;min-height:50px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--linea);font:inherit;background:var(--luz);color:var(--tx)}
-.res{font:700 clamp(2.6rem,10vw,3.8rem)/1 'Bricolage Grotesque',sans-serif;background:linear-gradient(90deg,#E26D2F,#8DB255);-webkit-background-clip:text;background-clip:text;color:transparent}
-.calc .btn{margin-top:20px}
-.calc .box{align-items:start}
-@media(min-width:800px){.calc .box{grid-template-columns:1.1fr 1fr}}
-.inp{display:grid;gap:18px}
-.seg{display:flex;gap:8px;flex-wrap:wrap}
-.seg button,.qh button{font:500 .9rem Figtree,sans-serif;min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--linea);background:var(--luz);color:var(--tx);cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--hoja);border-color:var(--hoja);color:#fff}
-.qh{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.hint{font-size:.82rem;opacity:.75}
-.out{background:linear-gradient(160deg,rgba(141,178,85,.16),rgba(226,109,47,.10));border-radius:18px;padding:22px;display:grid;gap:10px}
-.out svg{width:100%;height:auto;color:var(--tx);background:var(--card);border-radius:12px}
-.refp{font-size:.82rem;opacity:.8}
-.num{position:relative}
-.num input{padding-right:50px;-moz-appearance:textfield;appearance:textfield}
-.num input::-webkit-outer-spin-button,.num input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-.num .st{position:absolute;right:6px;top:6px;bottom:6px;width:34px;display:grid;grid-template-rows:1fr 1fr;gap:2px}
-.num .st button{border:0;border-radius:8px;background:rgba(141,178,85,.22);color:var(--hh);cursor:pointer;display:grid;place-items:center;padding:0}
-.num .st button:hover{background:var(--hoja);color:#fff}
-.num .st svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-input.sug{color:#8b9580}
-.gal2{display:grid;gap:26px;align-items:center}
-.gal2>div:first-child{max-width:520px;width:100%;margin:0 auto}
-.gal2 .big{aspect-ratio:4/5;background:#fff}
-.ph svg{width:58%;height:auto}
-#gc{position:absolute;left:0;right:0;bottom:12px;font-size:.88rem;text-align:center;color:#3a3a3a}
-.th{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
-.th button{position:relative;aspect-ratio:1;padding:0;border-radius:14px;border:2px solid var(--linea);background:#fff;cursor:pointer;overflow:hidden;display:grid;place-items:center}
-.th button[aria-pressed=true]{border-color:var(--arandano);box-shadow:0 0 0 2px var(--arandano)}
-.th svg{width:62%}
-.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:6px;background:#fff}
-.gal2{--pc:#2b2b2b}
-.gal2[data-c=terracota]{--pc:#b4582f}
-.sw{display:flex;gap:12px;margin:14px 0}
-.sw button{width:52px;height:52px;border-radius:50%;border:2px solid var(--linea);cursor:pointer}
-.sw button[aria-pressed=true]{outline:3px solid var(--arandano);outline-offset:3px}
-@media(min-width:800px){.gal2{grid-template-columns:1.1fr .9fr}}
-.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;background:#000}
-.shot .play,.shot small{z-index:1}
-.gal2 .ph img,.prod img{object-fit:contain;background:#fff}
-.espera{opacity:.65;pointer-events:none}
-/* CHAT */
-.chat{background:linear-gradient(180deg,var(--luz),#e3ecd2)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .chat{background:linear-gradient(180deg,var(--luz),#182a1f)}}
-:root[data-theme="dark"] .chat{background:linear-gradient(180deg,var(--luz),#182a1f)}
-.win{max-width:560px;margin:0 auto;background:var(--card);border-radius:24px;overflow:hidden;box-shadow:0 18px 40px rgba(36,65,43,.18);border:1px solid var(--linea)}
-.win header{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--hoja);color:#fff}
-.av{width:48px;height:48px;border-radius:50%;background:var(--m) 50% 46%/250% no-repeat,#F6F8EF;border:2px solid var(--brote);flex:none}
-.win header b{font-family:'Bricolage Grotesque',sans-serif;font-size:1.05rem}
-.win header span{display:block;font-size:.8rem;opacity:.8}
-.msgs{padding:18px;display:grid;gap:10px;min-height:190px;align-content:start}
-.b{max-width:85%;padding:10px 14px;border-radius:16px;font-size:.95rem}
-.b.bot{background:#eef3e1;color:#24412B;border-bottom-left-radius:4px}
-.b.me{background:var(--arandano);color:#fff;justify-self:end;border-bottom-right-radius:4px}
-.qs{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 18px}
-.qs button{font:500 .88rem Figtree,sans-serif;padding:8px 14px;border-radius:999px;border:1.5px solid var(--arandano);background:transparent;color:var(--arandano);cursor:pointer;min-height:40px}
-:root[data-theme="dark"] .qs button{color:#b9c6ff;border-color:#b9c6ff}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .qs button{color:#b9c6ff;border-color:#b9c6ff}}
-.qs button:hover{background:var(--arandano);color:#fff}
-.note{text-align:center;font-size:.85rem;opacity:.75;margin-top:14px}
-footer{padding:36px 0 110px;text-align:center;font-size:.9rem;border-top:1px solid var(--linea)}
-/* FAB */
-.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:inline-flex;align-items:center;gap:10px;min-height:58px;padding:0 22px 0 16px;border-radius:999px;background:var(--wa);color:#08301a;font:600 1rem Figtree,sans-serif;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.3)}
-.fab svg{width:26px;height:26px;fill:currentColor}
-#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#08301a;color:#fff;padding:10px 18px;border-radius:12px;font-size:.9rem;z-index:60;opacity:0;pointer-events:none;transition:opacity .25s;max-width:88vw;text-align:center}
-#toast.on{opacity:1}
-/* MOVIMIENTO */
-@media(prefers-reduced-motion:no-preference){
-.mascot{animation:flota 4s ease-in-out infinite alternate}
-@keyframes flota{to{transform:translateY(-14px) rotate(-1.5deg)}}
-.fab{animation:pulso 2.4s infinite}
-@keyframes pulso{0%{box-shadow:0 8px 20px rgba(0,0,0,.3),0 0 0 0 rgba(37,211,102,.6)}70%,100%{box-shadow:0 8px 20px rgba(0,0,0,.3),0 0 0 20px rgba(37,211,102,0)}}
-.btn::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:brillo 4.5s infinite}
-@keyframes brillo{0%,60%{left:-70%}100%{left:130%}}
-.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
-.js .rv.in{opacity:1;transform:none}
-}
-</style>
-</head>
-<body>
-<header class="hero">
-  <div class="wrap">
-    <div>
-      <span class="eyebrow" style="color:#ffcfae">Fabricadas en Perú</span>
-      <h1>Macetas técnicas para <em>arándanos</em></h1>
-      <p class="lead">Maceta antiespiralización de 40 L en polipropileno con protección UV. Más raíz sana, más fruta.</p>
-      <div class="acts">
-        <a class="btn" href="#" data-wa><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>Cotizar por WhatsApp</a>
-        <a class="link" href="#calcula">Calcular mi campo</a>
-      </div>
-      <div class="chips"><span>40 litros</span><span>Hasta 6 años</span><span>Protección UV</span></div>
-    </div>
-    <div class="stage"><div class="pwrap"><div class="ph prod"><span>Foto principal<br>de la maceta<small>Aquí va la imagen</small></span><img id="hi" alt="Maceta técnica para arándanos" hidden></div><div class="mascot" role="img" aria-label="Mascota de la marca"></div></div></div>
-  </div>
-  
-</header>
-
-<main>
-<section><div class="wrap">
-  <span class="eyebrow">El producto</span>
-  <h2 class="rv">Conoce la maceta por dentro y por fuera</h2>
-  <div class="gal2 rv" id="gal2" data-c="negro">
-    <div>
-      <div class="ph big" id="gm"><svg viewBox="0 0 200 200" aria-hidden="true"><path style="fill:var(--pc)" d="M30 40h140l-16 140a8 8 0 0 1-8 7H54a8 8 0 0 1-8-7z"/><rect style="fill:var(--pc)" x="22" y="28" width="156" height="18" rx="6"/><rect x="22" y="28" width="156" height="18" rx="6" fill="#fff" opacity=".14"/><g fill="#000" opacity=".3"><circle cx="80" cy="172" r="4"/><circle cx="100" cy="172" r="4"/><circle cx="120" cy="172" r="4"/></g></svg><img id="gi" alt="Foto de la maceta" hidden><span id="gc"></span></div>
-      <div class="th" id="th"></div>
-    </div>
-    <div>
-      <h3>Elige el color</h3>
-      <p style="margin-top:8px">Disponible en negro y terracota, y en otros colores a pedido. Toca uno para ver la maceta.</p>
-      <div class="sw" role="group" aria-label="Color de la maceta"><button data-c="negro" aria-pressed="true" aria-label="Negro" style="background:#2b2b2b"></button><button data-c="terracota" aria-pressed="false" aria-label="Terracota" style="background:#b4582f"></button></div>
-      <p class="hint">Color elegido: <b id="cn">Negro</b></p>
-    </div>
-  </div>
-</div></section>
-
-<section style="padding-top:0"><div class="wrap">
-  <span class="eyebrow">Míralo en acción</span>
-  <h2 class="rv">Cómo se fabrica y cómo resiste</h2>
-  <div class="vids" id="vids"></div>
-</div></section>
-
-<section class="ben"><div class="wrap">
-  <span class="eyebrow">Por qué rinde más</span>
-  <h2 class="rv">Pensada para que la raíz respire</h2>
-  <div class="cards">
-    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M12 8c-3 0-5 2-5 4M12 13c3 0 5 2 5 4"/></svg></div><h3>Raíces sin espiralizar</h3><p>Canales guía verticales y ranuras laterales oxigenan la raíz.</p></div>
-    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C7 9.500 9 7 12 3z"/></svg></div><h3>Drenaje y aire</h3><p>Base de pirámide invertida con orificios y patas largas para evitar el encharcamiento.</p></div>
-    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h6m4 0h6M10 8v8m4-8v8"/></svg></div><h3>Riego conectado</h3><p>Conexión modular de manguera de 20 mm. Hecha en el Perú.</p></div>
-  </div>
-</div></section>
-
-<section class="calc" id="calcula"><div class="wrap">
-  <span class="eyebrow">Tu campo</span>
-  <h2 class="rv">¿Cuántas macetas necesitas?</h2>
-  <div class="box rv">
-    <div class="inp">
-      <div>
-        <p style="font-weight:600;color:var(--hh);margin-bottom:10px">Introduce tus medidas</p>
-        <label>¿Cómo mides tu terreno?</label>
-        <div class="seg" role="group" aria-label="Forma de medir el terreno"><button id="m-ha" aria-pressed="true">Hectáreas</button><button id="m-lw" aria-pressed="false">Largo × ancho</button></div>
-        <div id="f-ha" style="margin-top:12px"><label for="ha">Hectáreas</label><input id="ha" class="sug" type="number" inputmode="decimal" min="0.1" step="0.1" value="1"></div>
-        <div id="f-lw" class="two" style="margin-top:12px;display:none"><div><label for="lg">Largo (m)</label><input id="lg" class="sug" type="number" inputmode="decimal" min="1" value="100"></div><div><label for="an">Ancho (m)</label><input id="an" class="sug" type="number" inputmode="decimal" min="1" value="100"></div></div>
-      </div>
-      <div class="two">
-        <div><label for="pas">Pasillo (m)</label><input id="pas" class="sug" type="number" inputmode="decimal" min="0" step="0.1" value="2"></div>
-        <div><label for="dis">Entre macetas (m)</label><input id="dis" class="sug" type="number" inputmode="decimal" min="0.46" step="0.05" value="0.75"></div>
-      </div>
-      <p class="hint">Los números en gris son sugeridos: cámbialos por tus medidas. La maceta mide 46 cm arriba, por eso la distancia mínima entre macetas es 0,46 m.</p>
-    </div>
-    
-    <div class="out">
-      <div><div class="res" id="tot">0</div><p>macetas para <b id="haok">1 ha</b> <span class="hint">(referencial)</span></p></div>
-      <p>≈ <b id="pp">0</b> macetas por hectárea con tu marco</p>
-      <svg id="dib" viewBox="0 0 240 200" role="img" aria-label="Esquema de hileras de macetas y pasillo"></svg>
-      <p class="hint" id="mc"></p>
-      <p class="refp">Referencia: estudios en maceta reportan entre 5 700 y 6 700 plantas por hectárea. Tu asesor afina el marco por WhatsApp.</p>
-    </div>
-  </div>
-  <a class="btn" href="#" data-wa data-calc>Cotizar esta cantidad por WhatsApp</a>
-</div></section>
-
-<section class="chat"><div class="wrap">
-  <span class="eyebrow">Resuelve tus dudas</span>
-  <h2 class="rv">Pregúntale a la maceta</h2>
-  <div class="win rv">
-    <header><div class="av" role="img" aria-label="Mascota"></div><div><b>Asistente de macetas</b><span>Responde al instante</span></div></header>
-    <div class="msgs" id="msgs" aria-live="polite"><div class="b bot">¡Hola! Soy la maceta. Pregúntame lo que necesites sobre tu cultivo de arándanos.</div></div>
-    <div class="qs" id="qs"><button data-q="0">¿Cuántas macetas necesito?</button><button data-q="1">¿De qué material es?</button><button data-q="2">¿Hacen envíos a provincia?</button></div>
-  </div>
-  <p class="note">Demo: las respuestas son de ejemplo, el chatbot real se conecta después.</p>
-</div></section>
-</main>
-
-<footer><div class="wrap">Macetas técnicas para arándanos · Fabricadas en Perú</div></footer>
-
-<a class="fab" href="#" data-wa aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>WhatsApp</a>
-<div id="toast" role="status"></div>
-
-<script>
 /* ===================================================================
    00 · ARCHIVOS  (edita solo aqui los nombres de fotos y videos)
    Las rutas son relativas a la carpeta donde esta este archivo HTML.
@@ -454,12 +182,83 @@ document.querySelectorAll(".calc input").forEach(i=>{
   calc();
 });
 calc();
-const R=["Depende de tu campo: con 10 000 plantas por hectárea, necesitas unas 10 000 macetas por hectárea. Usa la calculadora y cotizamos esa cantidad.","Polipropileno con aditivos UV, de 40 litros, con una vida útil de hasta 6 años.","Eso te lo confirma un asesor por WhatsApp, según tu ubicación."];
-document.querySelectorAll("#qs button").forEach(b=>b.onclick=()=>{
-  const m=q("#msgs"),u=document.createElement("div");u.className="b me";u.textContent=b.textContent;m.appendChild(u);
-  setTimeout(()=>{const r=document.createElement("div");r.className="b bot";r.textContent=R[+b.dataset.q];m.appendChild(r)},450);
-  b.remove();
+
+
+/* ===================================================================
+   04 · CHATBOT con IA  (aqui se edita el Worker)
+   =================================================================== */
+const CHATBOT = {
+  endpoint: "https://lively-truth-7975.leads-macetaarandanos.workers.dev",
+  historial: 10,    /* mensajes que se envian en cada consulta */
+  espera: 25000     /* milisegundos antes de rendirse */
+};
+const chatMsgs = q("#msgs"), chatIn = q("#ci"), chatBtn = q("#cs");
+let chatHist = [], chatBusy = false;
+
+function burbuja(clase, texto) {
+  const d = document.createElement("div");
+  d.className = "b " + clase;
+  d.textContent = texto;
+  chatMsgs.appendChild(d);
+  chatMsgs.scrollTop = chatMsgs.scrollHeight;
+  return d;
+}
+
+async function enviarChat(texto, foco) {
+  texto = texto.trim().slice(0, 300);
+  if (!texto || chatBusy) return;
+  chatBusy = true;
+  chatIn.disabled = chatBtn.disabled = true;
+  chatIn.value = "";
+  const sug = q("#qs");
+  if (sug) sug.remove();
+  burbuja("me", texto);
+  chatHist.push({ role: "user", content: texto });
+  const typing = burbuja("bot typing", "Escribiendo…");
+  const ctl = new AbortController();
+  const to = setTimeout(() => ctl.abort(), CHATBOT.espera);
+  try {
+    const r = await fetch(CHATBOT.endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: chatHist.slice(-CHATBOT.historial) }),
+      signal: ctl.signal
+    });
+    const j = await r.json();
+    if (typeof j.reply !== "string" || !j.reply.trim()) throw new Error("respuesta vacia");
+    typing.remove();
+    chatHist.push({ role: "assistant", content: j.reply });
+    burbuja("bot", j.reply);
+    if (j.cta) q("#ccta").hidden = false;
+  } catch (_) {
+    typing.remove();
+    chatHist.pop();   /* quita la pregunta sin respuesta para que el historial siga alternando */
+    burbuja("bot", "No pude responder en este momento. Puedes escribirle al asesor por WhatsApp.");
+    q("#ccta").hidden = false;
+  } finally {
+    clearTimeout(to);
+    chatBusy = false;
+    chatIn.disabled = chatBtn.disabled = false;
+    if (foco) chatIn.focus();
+  }
+}
+
+/* si falta el HTML nuevo del chat, esta parte se salta y el resto de la pagina sigue funcionando */
+if (chatMsgs && chatIn && chatBtn) {
+  document.querySelectorAll("#qs button").forEach(b => b.onclick = () => enviarChat(b.textContent, false));
+  chatBtn.onclick = () => enviarChat(chatIn.value, true);
+  chatIn.addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); enviarChat(chatIn.value, true); }
+  });
+}
+
+
+/* ===================================================================
+   05 · BOTON FLOTANTE: se oculta cuando hay otro boton de WhatsApp a la vista
+   =================================================================== */
+const fab = q(".fab"), visibles = new Set();
+const ioFab = new IntersectionObserver(es => {
+  es.forEach(e => e.isIntersecting ? visibles.add(e.target) : visibles.delete(e.target));
+  fab.classList.toggle("oculto", visibles.size > 0);
 });
-</script>
-</body>
-</html>
+document.querySelectorAll("[data-wa]:not(.fab)").forEach(el => ioFab.observe(el));
